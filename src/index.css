@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 215 60% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 15% 92%;
+    --secondary-foreground: 215 25% 15%;
+
+    --muted: 210 15% 95%;
+    --muted-foreground: 215 15% 45%;
+
+    --accent: 200 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 20% 85%;
+    --input: 214 20% 85%;
+    --ring: 215 60% 25%;
+
+    --radius: 0.5rem;
+
+    /* Custom colors for institutional design */
+    --institutional-blue: 215 60% 25%;
+    --institutional-blue-light: 215 50% 40%;
+    --institutional-gold: 45 80% 50%;
+    --document-bg: 0 0% 100%;
+    --document-border: 0 0% 75%;
+    --underline-color: 0 0% 10%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 25% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 25% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 200 70% 50%;
+    --primary-foreground: 215 25% 10%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 200 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .font-serif {
+    font-family: 'Merriweather', serif;
+  }
+}
+
+@layer components {
+  .document-paper {
+    @apply bg-white shadow-lg border border-document-border;
+    font-family: 'Times New Roman', Times, serif;
+  }
+
+  .date-underline {
+    @apply border-b-2 border-underline;
+    border-color: hsl(var(--underline-color));
+  }
+
+  .editable-field {
+    @apply bg-accent/10 border border-accent/30 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all;
+  }
+
+  .editable-textarea {
+    @apply bg-accent/10 border border-accent/30 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-all resize-none;
+  }
+
+  .btn-institutional {
+    @apply bg-primary text-primary-foreground hover:bg-institutional-blue-light transition-colors duration-200 font-medium;
+  }
+
+  .header-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--institutional-blue-light)) 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: letter;
+    /* 216mm x 279mm */
+  }
+
+  body {
+    background: white !important;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .document-paper {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
